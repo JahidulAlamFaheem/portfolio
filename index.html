@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jahidul Alam Fahim | Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Jahidul Alam Fahim, a student and problem solver from Cumilla, Bangladesh.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#top" class="logo" aria-label="Back to top">
+        <span class="logo-emoji" aria-hidden="true">👾</span><span class="logo-text"><span
+            class="logo-dot">.</span>FAHEEM</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#timeline">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#blog">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false"
+          aria-label="Light theme">
+          <span class="theme-label theme-label-dark">Dark</span>
+          <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-knob"></span></span>
+          <span class="theme-label theme-label-light">Light</span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks"
+          aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <div class="hero-text">
+        <p class="eyebrow fade-up">Hello, I'm</p>
+        <h1 class="hero-name fade-up">Jahidul Alam Fahim</h1>
+        <p class="hero-role fade-up">
+          <span id="typed" aria-live="polite"></span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="hero-bio fade-up">
+          I'm a student and a passionate learner who likes getting my hands dirty with complex projects.
+          I enjoy breaking things, understanding how they work, and building them back better.
+        </p>
+        <div class="hero-actions fade-up">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <figure class="hero-photo fade-up">
+        <img src="images/profile.jpg" alt="Portrait of Jahidul Alam Fahim in a blue shirt against a blue sky"
+          width="1034" height="1024">
+      </figure>
+    </section>
+    <section class="section container reveal" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title"><span>01.</span> About</h2>
+      <div class="about-grid">
+        <p>
+          I'm Fahim. I'm a student who loves to learn by building, and I have a knack for problem solving.
+          Whether it's a low-level systems experiment or a backend service, I like to understand the internals
+          and see how far I can push it.
+        </p>
+        <p class="muted">
+          Based in Cumilla, Bangladesh. Currently focused on my studies and on building projects in systems
+          programming, security, and backend development. Always open to learning, collaboration, and new challenges.
+        </p>
+      </div>
+    </section>
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title reveal" id="projects-title"><span>02.</span> Projects</h2>
+      <div class="bento">
+        <article class="card bento-wide">
+          <div class="card-top">
+            <span class="badge badge-done">Completed</span>
+          </div>
+          <div class="card-thumb">System Programming</div>
+          <h3 class="card-title">Network Protocol Stack</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">Building a network protocol stack from scratch, layering packet handling, addressing,
+              and transport logic over raw sockets.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">Networking</span><span
+                class="tag">Sockets</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <div class="progress" role="progressbar" aria-label="Network Protocol Stack progress" aria-valuenow="100"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-progress">In Progress</span>
+          </div>
+          <div class="card-thumb">System Programming</div>
+          <h3 class="card-title">Minimal OS Kernel</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">A minimal kernel that boots on bare metal, handles interrupts, and manages memory, with
+              assembly for the low-level parts.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">ASM</span><span class="tag">x86</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>45%</span></div>
+            <div class="progress" role="progressbar" aria-label="Minimal OS Kernel progress" aria-valuenow="45"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="45"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+        <article class="card bento-tall">
+          <div class="card-top">
+            <span class="badge badge-done">Completed</span>
+          </div>
+          <div class="card-thumb">Security</div>
+          <h3 class="card-title">SIEM with ELK Stack</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">A SIEM that collects and indexes security logs with the ELK stack, with Kibana
+              dashboards for spotting suspicious activity.</p>
+            <div class="tags"><span class="tag">Elasticsearch</span><span class="tag">Logstash</span><span
+                class="tag">Kibana</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <div class="progress" role="progressbar" aria-label="SIEM with ELK Stack progress" aria-valuenow="100"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-progress">In Progress</span>
+          </div>
+          <div class="card-thumb">Security</div>
+          <h3 class="card-title">Honeypot Testing</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">Deploying honeypots to capture and analyse attacker behaviour, then testing how they
+              hold up against common attack patterns.</p>
+            <div class="tags"><span class="tag">Linux</span><span class="tag">Honeypot</span><span
+                class="tag">Logging</span></div>
+          </div>
+
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>60%</span></div>
+            <div class="progress" role="progressbar" aria-label="Honeypot Testing progress" aria-valuenow="60"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="60"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-done">Completed</span>
+          </div>
+          <div class="card-thumb">Security</div>
+          <h3 class="card-title">C2 Command-Control Server</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">A command-and-control server built to study how C2 infrastructure works, how it is
+              detected, and how to defend against it. For research and defensive use.</p>
+            <div class="tags"><span class="tag">Golang</span><span class="tag">TLS</span><span
+                class="tag">Research</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <div class="progress" role="progressbar" aria-label="C2 Command-Control Server progress" aria-valuenow="100"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+
+        <article class="card bento-wide">
+          <div class="card-top">
+            <span class="badge badge-done">Completed</span>
+          </div>
+          <div class="card-thumb">Backend</div>
+          <h3 class="card-title">Self-Hosting n8n with Docker</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">Self-hosting the n8n workflow automation tool in Docker, with persistent storage and a
+              reverse proxy in front.</p>
+            <div class="tags"><span class="tag">Docker</span><span class="tag">n8n</span><span class="tag">Nginx</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <div class="progress" role="progressbar" aria-label="Self-Hosting n8n with Docker progress"
+              aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+            <div class="card-links"><a href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer">GitHub →</a></div>
+          </div>
+        </article>
+        <article class="card card-planned">
+          <div class="card-top">
+            <span class="badge badge-planned">Planned</span>
+          </div>
+          <div class="card-thumb">Backend</div>
+          <h3 class="card-title">Broadcast Server</h3>
+          <div class="reveal-hover">
+            <p class="card-desc">A server that accepts client connections and broadcasts each message to every connected
+              client in real time.</p>
+            <div class="tags"><span class="tag">Golang</span><span class="tag">WebSockets</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-label"><span>Progress</span><span>0%</span></div>
+            <div class="progress" role="progressbar" aria-label="Broadcast Server progress" aria-valuenow="0"
+              aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" data-progress="0"></div>
+            </div>
+            <div class="card-links"><span class="muted">Repo coming soon</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section-title reveal" id="skills-title"><span>03.</span> Tech Skills</h2>
+      </div>
+
+      <div class="skill-row">
+        <div class="container">
+          <p class="skill-row-label">Languages &amp; systems</p>
+        </div>
+        <div class="marquee" data-direction="rtl">
+          <div class="marquee-track">
+            <ul class="marquee-group">
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/c.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">C</span></span><span>C</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/cpp.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">C+</span></span><span>C++</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/go.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GO</span></span><span>Golang</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/rust.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">RS</span></span><span>Rust</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/asm.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">ASM</span></span><span>ASM</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/python.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">PY</span></span><span>Python</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/bash.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">SH</span></span><span>Bash</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="container">
+          <p class="skill-row-label">Databases &amp; messaging</p>
+        </div>
+        <div class="marquee" data-direction="ltr">
+          <div class="marquee-track">
+            <ul class="marquee-group">
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/postgresql.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">PG</span></span><span>PostgreSQL</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/mongodb.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">MG</span></span><span>MongoDB</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/redis.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">RD</span></span><span>Redis</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/mysql.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">MY</span></span><span>MySQL</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/sqlite.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">SQ</span></span><span>SQLite</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/graphql.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GQ</span></span><span>GraphQL</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/kafka.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">KF</span></span><span>Kafka</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/rabbitmq.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">RMQ</span></span><span>RabbitMQ</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="container">
+          <p class="skill-row-label">Backend &amp; infrastructure</p>
+        </div>
+        <div class="marquee" data-direction="rtl">
+          <div class="marquee-track">
+            <ul class="marquee-group">
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/docker.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">DK</span></span><span>Docker</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/kubernetes.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">K8</span></span><span>Kubernetes</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/terraform.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">TF</span></span><span>Terraform</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/linux.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">LX</span></span><span>Linux</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/nginx.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">NX</span></span><span>Nginx</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/git.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GIT</span></span><span>Git</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/github-actions.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GA</span></span><span>GitHub Actions</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/prometheus.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">PM</span></span><span>Prometheus</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/grafana.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GF</span></span><span>Grafana</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/ansible.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">AN</span></span><span>Ansible</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/n8n.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">N8</span></span><span>n8n</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="container">
+          <p class="skill-row-label">Security tools</p>
+        </div>
+        <div class="marquee" data-direction="ltr">
+          <div class="marquee-track">
+            <ul class="marquee-group">
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/nmap.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">NM</span></span><span>Nmap</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/wireshark.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">WS</span></span><span>Wireshark</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/burp-suite.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">BS</span></span><span>Burp Suite</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/metasploit.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">MSF</span></span><span>Metasploit</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/ghidra.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GH</span></span><span>Ghidra</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/hashcat.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">HC</span></span><span>Hashcat</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/volatility.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">VL</span></span><span>Volatility</span></li>
+              <li class="skill-chip"><span class="media-slot"><img src="images/icons/suricata.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">SU</span></span><span>Suricata</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="timeline" aria-labelledby="timeline-title">
+      <h2 class="section-title reveal" id="timeline-title"><span>05.</span> Education</h2>
+
+      <div class="timeline" id="timelineList">
+        <div class="timeline-line" aria-hidden="true">
+          <div class="timeline-fill" id="timelineFill"></div>
+        </div>
+
+        <article class="timeline-item left reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <p class="timeline-meta">2024 – Present</p>
+            <h3>Bachelor of Science in Computer Science &amp; Engineering</h3>
+            <p class="timeline-org">Bangladesh Army International University of Science &amp; Technology (BAIUST)</p>
+            <p class="muted">Current studies. Focus on systems, security, and backend engineering.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <p class="timeline-meta">HSC · 2023</p>
+            <h3>Higher Secondary Certificate (Commerce)</h3>
+            <p class="timeline-org">Cumilla Commerce College</p>
+            <p class="muted">GPA: 4.53</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <p class="timeline-meta">SSC · 2021</p>
+            <h3>Secondary School Certificate</h3>
+            <p class="timeline-org">Cumilla Modern High School</p>
+            <p class="muted">GPA: 5.00</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title reveal" id="experience-title"><span>04.</span> Work Experience</h2>
+
+      <div class="htimeline">
+        <div class="htimeline-line" aria-hidden="true">
+          <div class="htimeline-fill"></div>
+        </div>
+        <div class="htimeline-row">
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="media-slot exp-logo">
+                <img src="images/companies/halborn.png" alt="Halborn logo">
+                <span class="media-fallback" aria-hidden="true">H</span>
+              </div>
+              <p class="timeline-meta">Internship</p>
+              <h3>Intern at Halborn</h3>
+              <a class="exp-link" href="https://www.halborn.com/" target="_blank" rel="noopener noreferrer">halborn.com
+                ↗</a>
+              <p class="muted">Internship in blockchain security.</p>
+            </div>
+          </article>
+
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="media-slot exp-logo">
+                <img src="images/companies/certik.png" alt="CertiK logo">
+                <span class="media-fallback" aria-hidden="true">C</span>
+              </div>
+              <p class="timeline-meta">Role</p>
+              <h3>Role at CertiK</h3>
+              <a class="exp-link" href="https://www.certik.com/" target="_blank" rel="noopener noreferrer">certik.com
+                ↗</a>
+              <p class="muted">Add your role details here.</p>
+            </div>
+          </article>
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="media-slot exp-logo">
+                <img src="images/companies/nethermind.png" alt="Nethermind logo">
+                <span class="media-fallback" aria-hidden="true">N</span>
+              </div>
+              <p class="timeline-meta">Open Source · Volunteer</p>
+              <h3>Nethermind AuditAgent</h3>
+              <a class="exp-link" href="https://auditagent.nethermind.io/" target="_blank"
+                rel="noopener noreferrer">auditagent.nethermind.io ↗</a>
+              <p class="muted">Volunteered on the development of Nethermind's AuditAgent.</p>
+            </div>
+          </article>
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="media-slot exp-logo">
+                <img src="images/companies/riot.png" alt="Riot Games logo">
+                <span class="media-fallback" aria-hidden="true">R</span>
+              </div>
+              <p class="timeline-meta">Open Source · Contributor</p>
+              <h3>Riot Anti-Cheat Engine</h3>
+
+              <p class="muted">Contributed to the development of an anti-cheat engine.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section container" id="achievements" aria-labelledby="achievements-title">
+      <h2 class="section-title reveal" id="achievements-title"><span>06.</span> Achievements</h2>
+
+      <div class="htimeline">
+        <div class="htimeline-line" aria-hidden="true">
+          <div class="htimeline-fill"></div>
+        </div>
+        <div class="htimeline-row">
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="achv-icon" aria-hidden="true">🚩</div>
+              <p class="achv-stat">3</p>
+              <h3>CTF competitions</h3>
+              <p class="muted">Participated in three Capture The Flag competitions.</p>
+            </div>
+          </article>
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="achv-icon" aria-hidden="true">🥈</div>
+              <p class="achv-stat">1</p>
+              <h3>Runner-up</h3>
+              <p class="muted">Runner-up in an Attack and Defense CTF.</p>
+            </div>
+          </article>
+          <article class="htimeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="achv-icon" aria-hidden="true">🛠</div>
+              <p class="achv-stat">2</p>
+              <h3>Open source projects</h3>
+              <p class="muted">Contributed to Nethermind AuditAgent and a Riot anti-cheat engine.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section container reveal" id="blog" aria-labelledby="blog-title">
+      <h2 class="section-title" id="blog-title"><span>07.</span> Writing</h2>
+
+      <a class="blog-card" href="https://medium.com/@zahidulalamf" target="_blank" rel="noopener noreferrer">
+        <span class="blog-icon" aria-hidden="true">M</span>
+        <div>
+          <p class="timeline-meta">Medium</p>
+          <h3>Read my articles on Medium</h3>
+          <p class="muted">Notes, write-ups, and things I've been learning. Opens in a new tab.</p>
+          <span class="card-links">Visit my Medium →</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title reveal" id="contact-title"><span>08.</span> Contact</h2>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="contact-lead">
+            Have a project, an idea, or just want to say hi? Send me a message and it will open in your mail app.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <span class="muted">Email</span>
+              <a href="mailto:jahidulalamfahim990@gmail.com">jahidulalamfahim990@gmail.com</a>
+            </li>
+            <li>
+              <span class="muted">Location</span>
+              <span>Cumilla, Bangladesh</span>
+            </li>
+          </ul>
+          <p class="muted social-heading">Find me online</p>
+          <ul class="social-links">
+            <li><a class="social-link" href="https://github.com/JahidulAlamFaheem" target="_blank"
+                rel="noopener noreferrer"><span class="media-slot"><img src="images/social/github.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">GH</span></span><span>GitHub</span></a></li>
+            <li><a class="social-link" href="https://medium.com/@zahidulalamf" target="_blank"
+                rel="noopener noreferrer"><span class="media-slot"><img src="images/social/medium.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">MD</span></span><span>Medium</span></a></li>
+            <li><a class="social-link" href="https://x.com/FaheemOG" target="_blank" rel="noopener noreferrer"><span
+                  class="media-slot"><img src="images/social/x.png" alt=""><span class="media-fallback"
+                    aria-hidden="true">X</span></span><span>X (Twitter)</span></a></li>
+            <li><a class="social-link" href="https://www.facebook.com/profile.php?id=61581625927740" target="_blank"
+                rel="noopener noreferrer"><span class="media-slot"><img src="images/social/facebook.png" alt=""><span
+                    class="media-fallback" aria-hidden="true">FB</span></span><span>Facebook</span></a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="error-msg" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="error-msg" id="email-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject <span class="muted">(optional)</span></label>
+            <input id="subject" name="subject" type="text">
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <p class="error-msg" id="message-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send message</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="socials" aria-label="Social links">
+        <a href="https://github.com/JahidulAlamFaheem" target="_blank" rel="noopener noreferrer"><span
+            class="media-slot"><img src="images/social/github.png" alt=""><span class="media-fallback"
+              aria-hidden="true">GH</span></span><span>GitHub</span></a>
+        <a href="https://medium.com/@zahidulalamf" target="_blank" rel="noopener noreferrer"><span
+            class="media-slot"><img src="images/social/medium.png" alt=""><span class="media-fallback"
+              aria-hidden="true">MD</span></span><span>Medium</span></a>
+        <a href="https://x.com/FaheemOG" target="_blank" rel="noopener noreferrer"><span class="media-slot"><img
+              src="images/social/x.png" alt=""><span class="media-fallback" aria-hidden="true">X</span></span><span>X
+            (Twitter)</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61581625927740" target="_blank" rel="noopener noreferrer"><span
+            class="media-slot"><img src="images/social/facebook.png" alt=""><span class="media-fallback"
+              aria-hidden="true">FB</span></span><span>Facebook</span></a>
+      </nav>
+      <p class="muted">© <span id="year"></span> Jahidul Alam Fahim. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
