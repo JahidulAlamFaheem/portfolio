@@ -16,7 +16,7 @@
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const isLight = theme === 'light';
-    themeBtn.setAttribute('aria-checked', String(isLight));
+    if (themeBtn) themeBtn.setAttribute('aria-checked', String(isLight));
   }
 
   function getSavedTheme() {
@@ -30,13 +30,15 @@
   const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
   applyTheme(getSavedTheme() || (systemPrefersLight ? 'light' : 'dark'));
 
-  themeBtn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try {
-      localStorage.setItem('theme', next);
-    } catch (e) { /* ignore */ }
-  });
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) { /* ignore */ }
+    });
+  }
 
   const navToggle = $('#navToggle');
   const navLinks = $('#navLinks');
@@ -57,7 +59,7 @@
     });
   }
 
-    const clockEl = $('#localClock');
+  const clockEl = $('#localClock');
 
   if (clockEl) {
     const clockFormat = new Intl.DateTimeFormat('en-US', {
@@ -76,7 +78,7 @@
     setInterval(updateClock, 1000);
   }
 
-    const filterButtons = $$('.filter-btn');
+  const filterButtons = $$('.filter-btn');
   const projectCards = $$('.bento .card');
 
   filterButtons.forEach((button) => {
@@ -96,9 +98,9 @@
     });
   });
 
-    // ---------- Count-up achievements ----------
+  // ---------- Count-up achievements ----------
   const countEls = $$('.achv-stat[data-count]');
-  const COUNT_DURATION = 2200; // milliseconds, slower than before
+  const COUNT_DURATION = 2200;
 
   function countUp(el) {
     const target = Number(el.dataset.count);
@@ -106,7 +108,6 @@
 
     const step = (now) => {
       const progress = Math.min((now - start) / COUNT_DURATION, 1);
-      // Ease-out curve: starts steady, slows gently at the end
       const eased = 1 - Math.pow(1 - progress, 3);
       el.textContent = Math.round(eased * target);
 
@@ -134,18 +135,34 @@
     countEls.forEach((el) => countObserver.observe(el));
   }
 
-    const termToggle = $('#termToggle');
+  // ---------- Terminal ----------
+  const termToggle = $('#termToggle');
   const termPanel = $('#termPanel');
+  const termClose = $('#termClose');
+  const termForm = $('#termForm');
+  const termInput = $('#termInput');
+  const termOutput = $('#termOutput');
 
   if (termToggle && termPanel) {
-    const termClose = $('#termClose');
-    const termForm = $('#termForm');
-    const termInput = $('#termInput');
-    const termOutput = $('#termOutput');
+    const setTermOpen = (open) => {
+      termPanel.classList.toggle('open', open);
+      termToggle.setAttribute('aria-expanded', String(open));
+      if (open && termInput) termInput.focus();
+    };
+
+    termToggle.addEventListener('click', () => {
+      setTermOpen(!termPanel.classList.contains('open'));
+    });
+
+    if (termClose) {
+      termClose.addEventListener('click', () => setTermOpen(false));
+    }
+  }
+
+  if (termForm && termInput && termOutput) {
     const commandHistory = [];
     let historyIndex = 0;
 
-    // Add a line of text. textContent keeps visitor input as plain text.
     function print(text, cls = '') {
       const line = document.createElement('p');
       line.className = 'term-line ' + cls;
@@ -161,7 +178,6 @@
       }
     }
 
-    // Commands that jump to a section of the page
     const sectionCommands = {
       about: '#about',
       projects: '#projects',
@@ -203,7 +219,7 @@
         termOutput.textContent = '';
       },
       'sudo hire-me'() {
-        print('Access granted. Let\'s talk: jahidulalamfahim990@gmail.com');
+        print("Access granted. Let's talk: jahidulalamfahim990@gmail.com");
       }
     };
 
@@ -230,35 +246,12 @@
       }
     }
 
-    function openTerminal() {
-      termPanel.classList.add('is-open');
-      termToggle.setAttribute('aria-expanded', 'true');
-      termInput.focus();
-    }
-
-    function closeTerminal() {
-      termPanel.classList.remove('is-open');
-      termToggle.setAttribute('aria-expanded', 'false');
-      termToggle.focus();
-    }
-
-    termToggle.addEventListener('click', () => {
-      if (termPanel.classList.contains('is-open')) {
-        closeTerminal();
-      } else {
-        openTerminal();
-      }
-    });
-
-    termClose.addEventListener('click', closeTerminal);
-
     termForm.addEventListener('submit', (e) => {
       e.preventDefault();
       runCommand(termInput.value);
       termInput.value = '';
     });
 
-    // Up and down arrows recall previous commands, Escape closes the panel
     termInput.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowUp' && commandHistory.length) {
         e.preventDefault();
@@ -269,11 +262,12 @@
         historyIndex = Math.min(commandHistory.length, historyIndex + 1);
         termInput.value = commandHistory[historyIndex] || '';
       } else if (e.key === 'Escape') {
-        closeTerminal();
+        termInput.value = '';
       }
     });
   }
-  
+
+  // ---------- Typing animation ----------
   const typedEl = $('#typed');
   const phrases = [
     'Open Source Enthusiast',
@@ -325,6 +319,7 @@
     }
   }
 
+  // ---------- Scroll progress & timelines ----------
   const progressBar = $('#scrollProgress');
   const timelineList = $('#timelineList');
   const timelineFill = $('#timelineFill');
@@ -334,6 +329,7 @@
     const vh = window.innerHeight;
     horizontalTimelines.forEach((timeline) => {
       const fill = $('.htimeline-fill', timeline);
+      if (!fill) return;
       const top = timeline.getBoundingClientRect().top;
       const progress = (vh * 0.9 - top) / (vh * 0.6);
       fill.style.width = (Math.min(Math.max(progress, 0), 1) * 100) + '%';
@@ -350,7 +346,7 @@
     if (timelineList && timelineFill) {
       const rect = timelineList.getBoundingClientRect();
       const startLine = window.innerHeight * 0.6;
-      const drawn = (startLine - rect.top) / rect.height;
+      const drawn = rect.height > 0 ? (startLine - rect.top) / rect.height : 0;
       const clamped = Math.min(Math.max(drawn, 0), 1);
       timelineFill.style.height = (clamped * 100) + '%';
     }
@@ -370,15 +366,20 @@
   window.addEventListener('resize', updateOnScroll);
   updateOnScroll();
 
+  // ---------- Marquees ----------
   const marquees = $$('.marquee');
 
   function buildMarquee(marquee) {
     const track = $('.marquee-track', marquee);
+    if (!track) return;
     const original = $('.marquee-group:not([data-clone])', track);
+    if (!original) return;
 
     $$('[data-clone]', track).forEach((node) => node.remove());
 
     const groupWidth = original.offsetWidth;
+    if (groupWidth <= 0) return;
+
     const copiesPerSet = Math.max(1, Math.ceil(marquee.clientWidth / groupWidth) + 1);
 
     const setNodes = [original];
@@ -413,6 +414,7 @@
     resizeTimer = setTimeout(buildAllMarquees, 200);
   });
 
+  // ---------- Image fallbacks ----------
   $$('.media-slot').forEach((slot) => {
     const img = $('img', slot);
     if (!img) return;
@@ -422,6 +424,7 @@
     if (img.complete && img.naturalWidth === 0) showFallback();
   });
 
+  // ---------- Reveal & skill progress ----------
   const revealTargets = $$('.reveal');
   const progressFills = $$('.progress-fill');
 
@@ -459,6 +462,7 @@
     progressFills.forEach((el) => progressObserver.observe(el));
   }
 
+  // ---------- Custom cursor ----------
   if (finePointer && !reduceMotion) {
     const dot = $('#cursorDot');
     const ring = $('#cursorRing');
@@ -496,6 +500,7 @@
     }
   }
 
+  // ---------- Contact form ----------
   const form = $('#contactForm');
 
   if (form) {
@@ -519,10 +524,11 @@
 
     function validateField(key) {
       const input = fields[key];
+      if (!input) return true;
       const errorEl = $(`#${key}-error`);
       const error = validators[key](input.value);
 
-      errorEl.textContent = error;
+      if (errorEl) errorEl.textContent = error;
       input.classList.toggle('invalid', Boolean(error));
       input.setAttribute('aria-invalid', String(Boolean(error)));
 
@@ -530,7 +536,9 @@
     }
 
     Object.keys(fields).forEach((key) => {
-      fields[key].addEventListener('blur', () => validateField(key));
+      if (fields[key]) {
+        fields[key].addEventListener('blur', () => validateField(key));
+      }
     });
 
     form.addEventListener('submit', (e) => {
@@ -541,22 +549,25 @@
 
       if (results.includes(false)) {
         const firstBad = keys[results.indexOf(false)];
-        fields[firstBad].focus();
-        statusEl.textContent = 'Please fix the highlighted fields and try again.';
-        statusEl.style.color = 'var(--danger)';
+        if (fields[firstBad]) fields[firstBad].focus();
+        if (statusEl) {
+          statusEl.textContent = 'Please fix the highlighted fields and try again.';
+          statusEl.style.color = 'var(--danger)';
+        }
         return;
       }
 
       const name = fields.name.value.trim();
       const email = fields.email.value.trim();
       const message = fields.message.value.trim();
-      const subject = $('#subject').value.trim() || 'Portfolio enquiry';
+      const subjectEl = $('#subject');
+      const subject = (subjectEl ? subjectEl.value.trim() : '') || 'Portfolio enquiry';
 
       const body = [
-        `Hi Fahim,`,
-        ``,
+        'Hi Fahim,',
+        '',
         message,
-        ``,
+        '',
         `— ${name}`,
         `Reply to: ${email}`
       ].join('\n');
@@ -566,10 +577,11 @@
         `?subject=${encodeURIComponent(subject)}` +
         `&body=${encodeURIComponent(body)}`;
 
-      statusEl.style.color = 'var(--accent)';
-      statusEl.textContent = 'Opening your mail app...';
+      if (statusEl) {
+        statusEl.style.color = 'var(--accent)';
+        statusEl.textContent = 'Opening your mail app...';
+      }
       window.location.href = mailto;
     });
   }
-
 })();
