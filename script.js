@@ -57,6 +57,25 @@
     });
   }
 
+    const clockEl = $('#localClock');
+
+  if (clockEl) {
+    const clockFormat = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Dhaka',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+
+    const updateClock = () => {
+      clockEl.textContent = clockFormat.format(new Date());
+    };
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+  
   const typedEl = $('#typed');
   const phrases = [
     'Open Source Enthusiast',
