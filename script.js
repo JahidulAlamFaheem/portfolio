@@ -75,6 +75,26 @@
     updateClock();
     setInterval(updateClock, 1000);
   }
+
+    const filterButtons = $$('.filter-btn');
+  const projectCards = $$('.bento .card');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+
+      filterButtons.forEach((btn) => {
+        const active = btn === button;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      projectCards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
   
   const typedEl = $('#typed');
   const phrases = [

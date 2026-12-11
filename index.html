@@ -100,8 +100,14 @@
     </section>
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <h2 class="section-title reveal" id="projects-title"><span>02.</span> Projects</h2>
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="System Programming" aria-pressed="false">System Programming</button>
+        <button class="filter-btn" type="button" data-filter="Security" aria-pressed="false">Security</button>
+        <button class="filter-btn" type="button" data-filter="Backend" aria-pressed="false">Backend</button>
+      </div>
       <div class="bento">
-        <article class="card bento-wide">
+        <article class="card bento-wide" data-category="System Programming">
           <div class="card-top">
             <span class="badge badge-done">Completed</span>
           </div>
@@ -123,7 +129,7 @@
                 rel="noopener noreferrer">GitHub →</a></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-category="System Programming">
           <div class="card-top">
             <span class="badge badge-progress">In Progress</span>
           </div>
@@ -144,7 +150,7 @@
                 rel="noopener noreferrer">GitHub →</a></div>
           </div>
         </article>
-        <article class="card bento-tall">
+        <article class="card bento-tall" data-category="Security">
           <div class="card-top">
             <span class="badge badge-done">Completed</span>
           </div>
@@ -167,7 +173,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="Security">
           <div class="card-top">
             <span class="badge badge-progress">In Progress</span>
           </div>
@@ -191,7 +197,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="Security">
           <div class="card-top">
             <span class="badge badge-done">Completed</span>
           </div>
@@ -214,7 +220,7 @@
           </div>
         </article>
 
-        <article class="card bento-wide">
+        <article class="card bento-wide" data-category="Backend">
           <div class="card-top">
             <span class="badge badge-done">Completed</span>
           </div>
@@ -236,7 +242,7 @@
                 rel="noopener noreferrer">GitHub →</a></div>
           </div>
         </article>
-        <article class="card card-planned">
+        <article class="card card-planned" data-category="Backend">
           <div class="card-top">
             <span class="badge badge-planned">Planned</span>
           </div>
