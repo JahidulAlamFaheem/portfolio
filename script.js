@@ -134,6 +134,146 @@
     countEls.forEach((el) => countObserver.observe(el));
   }
 
+    const termToggle = $('#termToggle');
+  const termPanel = $('#termPanel');
+
+  if (termToggle && termPanel) {
+    const termClose = $('#termClose');
+    const termForm = $('#termForm');
+    const termInput = $('#termInput');
+    const termOutput = $('#termOutput');
+    const commandHistory = [];
+    let historyIndex = 0;
+
+    // Add a line of text. textContent keeps visitor input as plain text.
+    function print(text, cls = '') {
+      const line = document.createElement('p');
+      line.className = 'term-line ' + cls;
+      line.textContent = text;
+      termOutput.appendChild(line);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function scrollToSection(selector) {
+      const target = $(selector);
+      if (target) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    // Commands that jump to a section of the page
+    const sectionCommands = {
+      about: '#about',
+      projects: '#projects',
+      skills: '#skills',
+      experience: '#experience',
+      education: '#timeline',
+      achievements: '#achievements',
+      writing: '#blog',
+      contact: '#contact'
+    };
+
+    const commands = {
+      help() {
+        print('Available commands:');
+        print('  about, projects, skills, experience, education, achievements, writing, contact');
+        print('  whoami, date, theme, clear, help');
+        print('  Tip: try "sudo hire-me"');
+      },
+      whoami() {
+        print('Jahidul Alam Fahim (Fahim): student, problem solver, open source enthusiast.');
+      },
+      date() {
+        const dhaka = new Date().toLocaleString('en-GB', {
+          timeZone: 'Asia/Dhaka',
+          dateStyle: 'full',
+          timeStyle: 'medium'
+        });
+        print(dhaka + ' (Dhaka time)');
+      },
+      theme() {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) { /* ignore */ }
+        print('Theme switched to ' + next + '.');
+      },
+      clear() {
+        termOutput.textContent = '';
+      },
+      'sudo hire-me'() {
+        print('Access granted. Let\'s talk: jahidulalamfahim990@gmail.com');
+      }
+    };
+
+    Object.keys(sectionCommands).forEach((name) => {
+      commands[name] = () => {
+        print('Opening ' + name + '...');
+        scrollToSection(sectionCommands[name]);
+      };
+    });
+
+    function runCommand(raw) {
+      const input = raw.trim();
+      if (!input) return;
+
+      print('$ ' + input, 'term-cmd');
+      commandHistory.push(input);
+      historyIndex = commandHistory.length;
+
+      const key = input.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(commands, key)) {
+        commands[key]();
+      } else {
+        print('Command not found: ' + input + '. Type help to see options.', 'term-error');
+      }
+    }
+
+    function openTerminal() {
+      termPanel.classList.add('is-open');
+      termToggle.setAttribute('aria-expanded', 'true');
+      termInput.focus();
+    }
+
+    function closeTerminal() {
+      termPanel.classList.remove('is-open');
+      termToggle.setAttribute('aria-expanded', 'false');
+      termToggle.focus();
+    }
+
+    termToggle.addEventListener('click', () => {
+      if (termPanel.classList.contains('is-open')) {
+        closeTerminal();
+      } else {
+        openTerminal();
+      }
+    });
+
+    termClose.addEventListener('click', closeTerminal);
+
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCommand(termInput.value);
+      termInput.value = '';
+    });
+
+    // Up and down arrows recall previous commands, Escape closes the panel
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && commandHistory.length) {
+        e.preventDefault();
+        historyIndex = Math.max(0, historyIndex - 1);
+        termInput.value = commandHistory[historyIndex];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+        termInput.value = commandHistory[historyIndex] || '';
+      } else if (e.key === 'Escape') {
+        closeTerminal();
+      }
+    });
+  }
+  
   const typedEl = $('#typed');
   const phrases = [
     'Open Source Enthusiast',
