@@ -95,7 +95,45 @@
       });
     });
   });
-  
+
+    // ---------- Count-up achievements ----------
+  const countEls = $$('.achv-stat[data-count]');
+  const COUNT_DURATION = 2200; // milliseconds, slower than before
+
+  function countUp(el) {
+    const target = Number(el.dataset.count);
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / COUNT_DURATION, 1);
+      // Ease-out curve: starts steady, slows gently at the end
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    countEls.forEach((el) => { el.textContent = el.dataset.count; });
+  } else {
+    countEls.forEach((el) => { el.textContent = '0'; });
+
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+
+    countEls.forEach((el) => countObserver.observe(el));
+  }
+
   const typedEl = $('#typed');
   const phrases = [
     'Open Source Enthusiast',
