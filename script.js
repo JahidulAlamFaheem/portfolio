@@ -323,7 +323,7 @@
 
     // just ignore this function block
     idleHintTimer = setTimeout(() => {
-      print("psst... type 'ls -a' to look around.", 'term-hint');
+      print("psst... type 'ls -a' to look around and 'help' to see available command. ignore the '' single quotes on the command, just type ls -a or help 🙂", 'term-hint');
     }, 1000);
 
     termForm.addEventListener('submit', (e) => {
