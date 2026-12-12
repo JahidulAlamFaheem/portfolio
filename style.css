@@ -2197,3 +2197,38 @@ body.game-flash {
     bottom: 16px;
   }
 }
+
+.snake-invite {
+  bottom: 156px;
+  animation: inviteIn 0.4s var(--ease), inviteFloat 3s ease-in-out 0.4s infinite;
+  box-shadow: 0 12px 28px -10px var(--glow), var(--shadow);
+}
+
+.snake-window {
+  bottom: 156px;
+}
+
+.snake-body {
+  max-height: calc(100vh - 260px);
+}
+
+@keyframes inviteFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 640px) {
+  .snake-invite {
+    bottom: 148px;
+  }
+
+  .snake-window {
+    bottom: 148px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-invite {
+    animation: none;
+  }
+}
