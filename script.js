@@ -266,7 +266,57 @@
       }
     });
   }
+    // ---------- Scramble section titles ----------
+  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+?/<>';
+  const titleEls = $$('.section-title');
 
+  function scrambleTitle(el) {
+    // Only the words after the number (for example " Projects") are scrambled
+    const textNode = Array.from(el.childNodes).find(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+    );
+    if (!textNode) return;
+
+    const finalText = textNode.textContent;
+    const duration = 900; // milliseconds
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const revealed = Math.floor(progress * finalText.length);
+      let output = '';
+
+      for (let i = 0; i < finalText.length; i += 1) {
+        const char = finalText[i];
+        if (i < revealed || char === ' ') {
+          output += char;
+        } else {
+          output += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+      }
+
+      textNode.textContent = progress < 1 ? output : finalText;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  }
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const scrambleObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        scrambleTitle(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    titleEls.forEach((el) => scrambleObserver.observe(el));
+  }
+  
   // ---------- Typing animation ----------
   const typedEl = $('#typed');
   const phrases = [
