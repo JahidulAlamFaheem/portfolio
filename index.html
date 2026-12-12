@@ -68,6 +68,10 @@
         <p class="hero-role fade-up">
           <span id="typed" aria-live="polite"></span><span class="caret" aria-hidden="true"></span>
         </p>
+        <div class="term-cue" id="termCue" aria-hidden="true">
+          <span class="term-cue-arrow">↓</span>
+          <span class="term-cue-text">try the terminal</span>
+        </div>
         <div class="term-window" id="termWindow">
           <div class="term-bar">
             <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -643,8 +647,50 @@
       <p class="muted">© Made By FaheemOG With ❤️ & 🔥</p>
     </div>
   </footer>
+
+    <button type="button" class="snake-invite" id="snakeInvite" hidden>
+    <span aria-hidden="true">🐍</span> getting bored already??
+  </button>
+
+  <!-- Floating Snake game window -->
+  <section class="snake-window" id="snakeWindow" aria-label="Snake game" hidden>
+    <div class="snake-bar">
+      <span>snake.exe</span>
+      <button type="button" class="snake-close" id="snakeClose" aria-label="Close game">×</button>
+    </div>
+    <div class="snake-body">
+      <div class="arcade-stats">
+        <span>Score: <strong id="snakeScore">0</strong></span>
+        <span>Best: <strong id="snakeBest">0</strong></span>
+      </div>
+
+      <canvas id="snakeCanvas" width="300" height="300" role="img" aria-label="Snake game board. Use arrow keys or the buttons below to play."></canvas>
+
+      <p class="arcade-hint muted">Arrow keys or WASD to move. Space to start or pause. Esc to close.</p>
+
+      <div class="arcade-controls" aria-label="Touch controls">
+        <button type="button" class="arcade-btn" data-dir="up" aria-label="Move up">▲</button>
+        <div class="arcade-row">
+          <button type="button" class="arcade-btn" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" class="arcade-btn" data-dir="down" aria-label="Move down">▼</button>
+          <button type="button" class="arcade-btn" data-dir="right" aria-label="Move right">▶</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="snakeStart">Start game</button>
+    </div>
+  </section>
   
-   <div class="game-toast" id="gameToast" role="status" aria-live="polite"></div>
+  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" hidden>
+    <div class="secret-card">
+      <p class="secret-tag">secret.unlocked</p>
+      <h3 id="secretTitle">You found the easter egg</h3>
+      <p class="muted">Click anywhere on the page to focus it, then type:</p>
+      <p class="secret-code" aria-label="Up, up, down, down, left, right, left, right, B, A">↑ ↑ ↓ ↓ ← → ← → B A</p>
+      <button type="button" class="btn btn-primary" id="secretClose">Got it</button>
+    </div>
+  </div>
+  <div class="game-toast" id="gameToast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 

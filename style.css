@@ -1916,3 +1916,288 @@ body.game-flash {
     animation: none;
   }
 }
+
+.arcade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.arcade-stats {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.arcade-stats strong {
+  color: var(--accent);
+}
+
+#snakeCanvas {
+  width: min(300px, 80vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.arcade-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.arcade-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcade-row {
+  display: flex;
+  gap: 8px;
+}
+
+.arcade-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.arcade-btn:hover,
+.arcade-btn:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Show the touch controls on touch screens; keyboard users don't need them */
+@media (hover: hover) and (pointer: fine) {
+  .arcade-controls {
+    display: none;
+  }
+}
+
+.term-hint {
+  color: var(--accent-2);
+  font-style: italic;
+}
+
+.secret-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.secret-modal[hidden] {
+  display: none;
+}
+
+.secret-card {
+  width: min(420px, 100%);
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: popIn 0.3s var(--ease);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.secret-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  margin-bottom: 8px;
+}
+
+.secret-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.secret-code {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--warning);
+  margin: 16px 0 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-card {
+    animation: none;
+  }
+}
+
+.term-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  transition: opacity 0.4s;
+}
+
+.term-cue.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.term-cue-arrow {
+  display: inline-block;
+  font-size: 1.1rem;
+  animation: cueBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* Soft glow that pulses around the terminal until the visitor types */
+.term-window {
+  transition: box-shadow 0.4s;
+}
+
+.term-window.is-inviting {
+  animation: termGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes termGlow {
+  0%, 100% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 0 4px var(--glow), var(--shadow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-cue-arrow,
+  .term-window.is-inviting {
+    animation: none;
+  }
+}
+
+/* ---------- Floating Snake window and invite ---------- */
+[hidden] {
+  display: none !important;
+}
+
+.snake-invite {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--warning);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  animation: inviteIn 0.4s var(--ease);
+  transition: border-color 0.3s;
+}
+
+.snake-invite:hover {
+  border-color: var(--accent);
+}
+
+@keyframes inviteIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.snake-window {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 160;
+  width: min(320px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: inviteIn 0.3s var(--ease);
+}
+
+.snake-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.snake-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.snake-close:hover {
+  color: var(--text);
+  background: var(--border);
+}
+
+.snake-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.snake-window #snakeCanvas {
+  width: min(260px, 70vw);
+}
+
+@media (max-width: 640px) {
+  .snake-invite {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .snake-window {
+    left: 16px;
+    bottom: 16px;
+  }
+}

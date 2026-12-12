@@ -136,33 +136,40 @@
   }
 
   // ---------- Terminal ----------
-  const termToggle = $('#termToggle');
-  const termPanel = $('#termPanel');
-  const termClose = $('#termClose');
   const termForm = $('#termForm');
   const termInput = $('#termInput');
   const termOutput = $('#termOutput');
-
-  if (termToggle && termPanel) {
-    const setTermOpen = (open) => {
-      termPanel.classList.toggle('open', open);
-      termToggle.setAttribute('aria-expanded', String(open));
-      if (open && termInput) termInput.focus();
-    };
-
-    termToggle.addEventListener('click', () => {
-      setTermOpen(!termPanel.classList.contains('open'));
-    });
-
-    if (termClose) {
-      termClose.addEventListener('click', () => setTermOpen(false));
-    }
-  }
+  const secretModal = $('#secretModal');
+  const secretClose = $('#secretClose');
 
   if (termForm && termInput && termOutput) {
     const commandHistory = [];
     let historyIndex = 0;
+    let idleHintTimer = null;
 
+    // Rotating placeholder hints
+    const starterHints = ['type "help" to begin', 'try "ls" to look around', 'try "whoami"'];
+    let hintIndex = 0;
+    termInput.placeholder = starterHints[hintIndex];
+
+    const hintTimer = setInterval(() => {
+      if (document.activeElement === termInput) return; // don't change while typing
+      hintIndex = (hintIndex + 1) % starterHints.length;
+      termInput.placeholder = starterHints[hintIndex];
+    }, 3000);
+
+    // Pulsing glow and arrow until the visitor types their first command
+    const termWindow = $('#termWindow');
+    const termCue = $('#termCue');
+    if (termWindow && !reduceMotion) termWindow.classList.add('is-inviting');
+
+    function dismissCues() {
+      if (termWindow) termWindow.classList.remove('is-inviting');
+      if (termCue) termCue.classList.add('is-hidden');
+      clearInterval(hintTimer);
+    }
+
+    // Adds a line of text. textContent keeps visitor input as plain text.
     function print(text, cls = '') {
       const line = document.createElement('p');
       line.className = 'term-line ' + cls;
@@ -178,6 +185,29 @@
       }
     }
 
+    function openSecretModal() {
+      if (!secretModal) return;
+      termInput.blur();
+      secretModal.hidden = false;
+      if (secretClose) secretClose.focus();
+    }
+
+    function closeSecretModal() {
+      if (!secretModal) return;
+      secretModal.hidden = true;
+      termInput.focus();
+    }
+
+    if (secretClose) secretClose.addEventListener('click', closeSecretModal);
+    if (secretModal) {
+      secretModal.addEventListener('click', (e) => {
+        if (e.target === secretModal) closeSecretModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && secretModal && !secretModal.hidden) closeSecretModal();
+    });
+
     const sectionCommands = {
       about: '#about',
       projects: '#projects',
@@ -189,12 +219,22 @@
       contact: '#contact'
     };
 
+    // A tiny fake file system. Hidden files only show with ls -a.
+    const visibleFiles = {
+      'README.md': 'Jahidul Alam Fahim. Type "help" to explore.',
+      'skills.txt': 'C, Golang, Rust, ASM, PostgreSQL, Kafka, Docker, Linux',
+      'contact.txt': 'jahidulalamfahim990@gmail.com'
+    };
+    const hiddenFiles = {
+      '.secret': 'Found it. Type "konami" to see what it unlocks.'
+    };
+
     const commands = {
       help() {
         print('Available commands:');
-        print('  about, projects, skills, experience, education, achievements, writing, contact');
-        print('  whoami, date, theme, clear, help');
-        print('  Tip: try "sudo hire-me"');
+        print('  about, projects, skills, experience, education, achievements, writing, arcade, contact');
+        print('  ls, cat <file>, whoami, date, theme, clear, help');
+        print('  Some things are hidden. Explore the filesystem to find them.');
       },
       whoami() {
         print('Jahidul Alam Fahim (Fahim): student, problem solver, open source enthusiast.');
@@ -218,17 +258,53 @@
       clear() {
         termOutput.textContent = '';
       },
+      ls(args) {
+        const showHidden = args.includes('-a') || args.includes('-la') || args.includes('-al');
+        const names = Object.keys(visibleFiles);
+        if (showHidden) names.push(...Object.keys(hiddenFiles));
+        print(names.join('   '));
+      },
+      konami() {
+        print('Secret unlocked. Read the instructions on screen.', 'term-cmd');
+        openSecretModal();
+      },
+      snake() {
+        print('Launching Snake...', 'term-cmd');
+        document.dispatchEvent(new CustomEvent('arcade:start'));
+      },
       'sudo hire-me'() {
         print("Access granted. Let's talk: jahidulalamfahim990@gmail.com");
       }
     };
+    commands.play = commands.snake;
+    commands.arcade = commands.snake;
 
+    // Build one command per section automatically
     Object.keys(sectionCommands).forEach((name) => {
       commands[name] = () => {
         print('Opening ' + name + '...');
         scrollToSection(sectionCommands[name]);
       };
     });
+
+    function cat(args) {
+      const name = args[0];
+      if (!name) {
+        print('cat: missing file name', 'term-error');
+        return;
+      }
+      const content = Object.prototype.hasOwnProperty.call(visibleFiles, name)
+        ? visibleFiles[name]
+        : Object.prototype.hasOwnProperty.call(hiddenFiles, name)
+          ? hiddenFiles[name]
+          : null;
+
+      if (content) {
+        print(content);
+      } else {
+        print('cat: ' + name + ': No such file or directory', 'term-error');
+      }
+    }
 
     function runCommand(raw) {
       const input = raw.trim();
@@ -238,20 +314,36 @@
       commandHistory.push(input);
       historyIndex = commandHistory.length;
 
-      const key = input.toLowerCase();
-      if (Object.prototype.hasOwnProperty.call(commands, key)) {
-        commands[key]();
+      const fullKey = input.toLowerCase();
+      const [name, ...args] = fullKey.split(/\s+/);
+
+      if (name === 'cat') {
+        cat(args);
+      } else if (Object.prototype.hasOwnProperty.call(commands, fullKey)) {
+        // Multi-word commands such as "sudo hire-me"
+        commands[fullKey]([]);
+      } else if (Object.prototype.hasOwnProperty.call(commands, name)) {
+        // Single-word commands receive their arguments, such as "-a" for ls
+        commands[name](args);
       } else {
         print('Command not found: ' + input + '. Type help to see options.', 'term-error');
       }
     }
 
+    // Nudge a quiet visitor once, then stop
+    idleHintTimer = setTimeout(() => {
+      print("psst... type 'ls -a' to look around.", 'term-hint');
+    }, 1000);
+
     termForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      clearTimeout(idleHintTimer);
+      dismissCues();
       runCommand(termInput.value);
       termInput.value = '';
     });
 
+    // Up and down arrows recall previous commands. Escape clears the input.
     termInput.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowUp' && commandHistory.length) {
         e.preventDefault();
@@ -266,7 +358,8 @@
       }
     });
   }
-    // ---------- Scramble section titles ----------
+
+  // ---------- Scramble section titles ----------
   const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+?/<>';
   const titleEls = $$('.section-title');
 
@@ -278,7 +371,7 @@
     if (!textNode) return;
 
     const finalText = textNode.textContent;
-    const duration = 900; // milliseconds
+    const duration = 900;
     const start = performance.now();
 
     const step = (now) => {
@@ -317,7 +410,7 @@
     titleEls.forEach((el) => scrambleObserver.observe(el));
   }
 
-    // ---------- Konami code easter egg ----------
+  // ---------- Konami code easter egg ----------
   const KONAMI = [
     'arrowup', 'arrowup', 'arrowdown', 'arrowdown',
     'arrowleft', 'arrowright', 'arrowleft', 'arrowright',
@@ -353,7 +446,248 @@
       setTimeout(() => document.body.classList.remove('game-flash'), 1200);
     }
   });
-  
+
+  // ---------- Snake game (floating window) ----------
+  const snakeCanvas = $('#snakeCanvas');
+  const gameWindow = $('#snakeWindow');
+
+  if (snakeCanvas && gameWindow) {
+    const ctx = snakeCanvas.getContext('2d');
+    const scoreEl = $('#snakeScore');
+    const bestEl = $('#snakeBest');
+    const startBtn = $('#snakeStart');
+    const closeBtn = $('#snakeClose');
+    const invite = $('#snakeInvite');
+    const dirButtons = $$('.arcade-btn');
+
+    const GRID = 15;
+    const CELL = snakeCanvas.width / GRID;
+    const TICK_MS = 130;
+    const BEST_KEY = 'snakeBestScore';
+
+    let snake, direction, nextDirection, food, score, timer;
+    let state = 'ready';
+    let best = 0;
+    let inviteShown = false;
+    let inviteTimer = null;
+
+    try {
+      best = Number(localStorage.getItem(BEST_KEY)) || 0;
+    } catch (e) { /* storage blocked */ }
+    if (bestEl) bestEl.textContent = best;
+
+    const isOpen = () => !gameWindow.hidden;
+
+    function resetGame() {
+      const mid = Math.floor(GRID / 2);
+      snake = [{ x: mid, y: mid }, { x: mid - 1, y: mid }, { x: mid - 2, y: mid }];
+      direction = { x: 1, y: 0 };
+      nextDirection = direction;
+      score = 0;
+      if (scoreEl) scoreEl.textContent = score;
+      placeFood();
+    }
+
+    function placeFood() {
+      let spot;
+      do {
+        spot = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
+      } while (snake.some((part) => part.x === spot.x && part.y === spot.y));
+      food = spot;
+    }
+
+    // Read theme colours so the board matches light and dark mode
+    function cssVar(name) {
+      return getComputedStyle(root).getPropertyValue(name).trim();
+    }
+
+    const OVERLAY_TEXT = { ready: 'Press start', paused: 'Paused', over: 'Game over' };
+
+    function draw() {
+      if (!ctx) return;
+      ctx.fillStyle = cssVar('--bg') || '#111111';
+      ctx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      ctx.fillStyle = cssVar('--warning') || '#f59e0b';
+      ctx.fillRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6);
+
+      ctx.fillStyle = cssVar('--accent') || '#10b981';
+      snake.forEach((part, i) => {
+        ctx.globalAlpha = i === 0 ? 1 : 0.7;
+        ctx.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
+      });
+      ctx.globalAlpha = 1;
+
+      if (OVERLAY_TEXT[state]) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 18px ' + (cssVar('--font-mono') || 'monospace');
+        ctx.textAlign = 'center';
+        ctx.fillText(OVERLAY_TEXT[state], snakeCanvas.width / 2, snakeCanvas.height / 2);
+      }
+    }
+
+    function tick() {
+      direction = nextDirection;
+      const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+
+      const hitWall = head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID;
+      const hitSelf = snake.some((part) => part.x === head.x && part.y === head.y);
+
+      if (hitWall || hitSelf) {
+        endGame();
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        score += 1;
+        if (scoreEl) scoreEl.textContent = score;
+        placeFood();
+      } else {
+        snake.pop();
+      }
+
+      draw();
+    }
+
+    function endGame() {
+      clearInterval(timer);
+      state = 'over';
+      if (score > best) {
+        best = score;
+        if (bestEl) bestEl.textContent = best;
+        try {
+          localStorage.setItem(BEST_KEY, String(best));
+        } catch (e) { /* ignore */ }
+      }
+      if (startBtn) startBtn.textContent = 'Play again';
+      draw();
+    }
+
+    function startGame() {
+      resetGame();
+      state = 'playing';
+      if (startBtn) startBtn.textContent = 'Pause';
+      draw();
+      clearInterval(timer);
+      timer = setInterval(tick, TICK_MS);
+    }
+
+    function togglePause() {
+      if (state === 'playing') {
+        clearInterval(timer);
+        state = 'paused';
+        if (startBtn) startBtn.textContent = 'Resume';
+        draw();
+      } else if (state === 'paused') {
+        state = 'playing';
+        if (startBtn) startBtn.textContent = 'Pause';
+        timer = setInterval(tick, TICK_MS);
+      }
+    }
+
+    function playOrToggle() {
+      if (state === 'playing' || state === 'paused') togglePause();
+      else startGame();
+    }
+
+    // Turn only if it doesn't reverse straight into the snake
+    function setDirection(x, y) {
+      if (direction.x + x === 0 && direction.y + y === 0) return;
+      nextDirection = { x, y };
+    }
+
+    function openGame(autoStart = false) {
+      clearTimeout(inviteTimer);
+      gameWindow.hidden = false;
+      if (invite) invite.hidden = true;
+
+      if (autoStart) {
+        if (state === 'paused') togglePause();
+        else if (state !== 'playing') startGame();
+      } else {
+        draw();
+      }
+    }
+
+    function scheduleInvite(delay) {
+      if (!invite) return;
+      clearTimeout(inviteTimer);
+      inviteTimer = setTimeout(() => {
+        if (!isOpen()) {
+          invite.hidden = false;
+        }
+      }, delay);
+    }
+
+    function closeGame() {
+      if (state === 'playing') togglePause();
+      gameWindow.hidden = true;
+      scheduleInvite(2000);
+    }
+
+    // Show the invite once the visitor has scrolled past the hero
+    function checkInvite() {
+      if (!invite || inviteShown || isOpen()) return;
+      if (window.scrollY > window.innerHeight * 0.8) {
+        invite.hidden = false;
+        inviteShown = true;
+      }
+    }
+
+    const KEY_MAP = {
+      arrowup: [0, -1], w: [0, -1],
+      arrowdown: [0, 1], s: [0, 1],
+      arrowleft: [-1, 0], a: [-1, 0],
+      arrowright: [1, 0], d: [1, 0]
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+
+      if (key === 'escape') {
+        closeGame();
+        return;
+      }
+
+      if (key === ' ') {
+        e.preventDefault();
+        playOrToggle();
+        return;
+      }
+
+      if (KEY_MAP[key] && state === 'playing') {
+        e.preventDefault();
+        setDirection(...KEY_MAP[key]);
+      }
+    });
+
+    if (invite) invite.addEventListener('click', () => openGame(false));
+    if (closeBtn) closeBtn.addEventListener('click', closeGame);
+    if (startBtn) startBtn.addEventListener('click', playOrToggle);
+    window.addEventListener('scroll', checkInvite, { passive: true });
+
+    const DIR_MAP = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    dirButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = DIR_MAP[btn.dataset.dir];
+        if (dir && state === 'playing') setDirection(...dir);
+      });
+    });
+
+    // The terminal's "snake" command opens the window and starts the game
+    document.addEventListener('arcade:start', () => openGame(true));
+
+    resetGame();
+    draw();
+  }
+
   // ---------- Typing animation ----------
   const typedEl = $('#typed');
   const phrases = [
