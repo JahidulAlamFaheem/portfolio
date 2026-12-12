@@ -1,3 +1,4 @@
+/* Need to use color variables */
 :root {
   --bg: #0a1019;
   --surface: #101a27;
@@ -1863,7 +1864,6 @@ body.custom-cursor textarea {
   outline: none;
 }
 
-/* ---------- Konami code: game mode ---------- */
 .game-toast {
   position: fixed;
   left: 50%;
@@ -1888,7 +1888,6 @@ body.custom-cursor textarea {
   transform: translate(-50%, 0);
 }
 
-/* Subtle scanline overlay while game mode is on */
 body.game-mode::after {
   content: "";
   position: fixed;
@@ -1985,7 +1984,6 @@ body.game-flash {
   color: var(--on-accent);
 }
 
-/* Show the touch controls on touch screens; keyboard users don't need them */
 @media (hover: hover) and (pointer: fine) {
   .arcade-controls {
     display: none;
@@ -2080,7 +2078,6 @@ body.game-flash {
   50% { transform: translateY(5px); }
 }
 
-/* Soft glow that pulses around the terminal until the visitor types */
 .term-window {
   transition: box-shadow 0.4s;
 }
@@ -2101,7 +2098,6 @@ body.game-flash {
   }
 }
 
-/* ---------- Floating Snake window and invite ---------- */
 [hidden] {
   display: none !important;
 }

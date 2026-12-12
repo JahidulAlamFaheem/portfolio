@@ -4,7 +4,7 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // STUPID BUG!!!!!!!
   const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   const yearEl = $('#year');
@@ -14,7 +14,7 @@
   const themeBtn = $('#themeToggle');
 
   function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme', theme); 
     const isLight = theme === 'light';
     if (themeBtn) themeBtn.setAttribute('aria-checked', String(isLight));
   }
@@ -98,7 +98,6 @@
     });
   });
 
-  // ---------- Count-up achievements ----------
   const countEls = $$('.achv-stat[data-count]');
   const COUNT_DURATION = 2200;
 
@@ -135,7 +134,6 @@
     countEls.forEach((el) => countObserver.observe(el));
   }
 
-  // ---------- Terminal ----------
   const termForm = $('#termForm');
   const termInput = $('#termInput');
   const termOutput = $('#termOutput');
@@ -147,18 +145,16 @@
     let historyIndex = 0;
     let idleHintTimer = null;
 
-    // Rotating placeholder hints
     const starterHints = ['type "help" to begin', 'try "ls" to look around', 'try "whoami"'];
     let hintIndex = 0;
     termInput.placeholder = starterHints[hintIndex];
 
     const hintTimer = setInterval(() => {
-      if (document.activeElement === termInput) return; // don't change while typing
+      if (document.activeElement === termInput) return; 
       hintIndex = (hintIndex + 1) % starterHints.length;
       termInput.placeholder = starterHints[hintIndex];
     }, 3000);
 
-    // Pulsing glow and arrow until the visitor types their first command
     const termWindow = $('#termWindow');
     const termCue = $('#termCue');
     if (termWindow && !reduceMotion) termWindow.classList.add('is-inviting');
@@ -169,7 +165,6 @@
       clearInterval(hintTimer);
     }
 
-    // Adds a line of text. textContent keeps visitor input as plain text.
     function print(text, cls = '') {
       const line = document.createElement('p');
       line.className = 'term-line ' + cls;
@@ -219,7 +214,6 @@
       contact: '#contact'
     };
 
-    // A tiny fake file system. Hidden files only show with ls -a.
     const visibleFiles = {
       'README.md': 'Jahidul Alam Fahim. Type "help" to explore.',
       'skills.txt': 'C, Golang, Rust, ASM, PostgreSQL, Kafka, Docker, Linux',
@@ -279,7 +273,6 @@
     commands.play = commands.snake;
     commands.arcade = commands.snake;
 
-    // Build one command per section automatically
     Object.keys(sectionCommands).forEach((name) => {
       commands[name] = () => {
         print('Opening ' + name + '...');
@@ -320,17 +313,15 @@
       if (name === 'cat') {
         cat(args);
       } else if (Object.prototype.hasOwnProperty.call(commands, fullKey)) {
-        // Multi-word commands such as "sudo hire-me"
         commands[fullKey]([]);
       } else if (Object.prototype.hasOwnProperty.call(commands, name)) {
-        // Single-word commands receive their arguments, such as "-a" for ls
         commands[name](args);
       } else {
         print('Command not found: ' + input + '. Type help to see options.', 'term-error');
       }
     }
 
-    // Nudge a quiet visitor once, then stop
+    // just ignore this function block
     idleHintTimer = setTimeout(() => {
       print("psst... type 'ls -a' to look around.", 'term-hint');
     }, 1000);
@@ -343,7 +334,6 @@
       termInput.value = '';
     });
 
-    // Up and down arrows recall previous commands. Escape clears the input.
     termInput.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowUp' && commandHistory.length) {
         e.preventDefault();
@@ -359,12 +349,11 @@
     });
   }
 
-  // ---------- Scramble section titles ----------
   const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+?/<>';
   const titleEls = $$('.section-title');
 
   function scrambleTitle(el) {
-    // Only the words after the number (for example " Projects") are scrambled
+    // need improvement in this function block, bug found - 4
     const textNode = Array.from(el.childNodes).find(
       (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
     );
@@ -410,7 +399,6 @@
     titleEls.forEach((el) => scrambleObserver.observe(el));
   }
 
-  // ---------- Konami code easter egg ----------
   const KONAMI = [
     'arrowup', 'arrowup', 'arrowdown', 'arrowdown',
     'arrowleft', 'arrowright', 'arrowleft', 'arrowright',
@@ -429,7 +417,7 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    // Ignore key presses while typing in the terminal or the contact form
+    // Colide section of the block, recreation failed
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
     recentKeys.push(e.key.toLowerCase());
@@ -447,7 +435,6 @@
     }
   });
 
-  // ---------- Snake game (floating window) ----------
   const snakeCanvas = $('#snakeCanvas');
   const gameWindow = $('#snakeWindow');
 
@@ -496,7 +483,6 @@
       food = spot;
     }
 
-    // Read theme colours so the board matches light and dark mode
     function cssVar(name) {
       return getComputedStyle(root).getPropertyValue(name).trim();
     }
@@ -594,7 +580,6 @@
       else startGame();
     }
 
-    // Turn only if it doesn't reverse straight into the snake
     function setDirection(x, y) {
       if (direction.x + x === 0 && direction.y + y === 0) return;
       nextDirection = { x, y };
@@ -629,7 +614,6 @@
       scheduleInvite(2000);
     }
 
-    // Show the invite once the visitor has scrolled past the hero
     function checkInvite() {
       if (!invite || inviteShown || isOpen()) return;
       if (window.scrollY > window.innerHeight * 0.8) {
@@ -681,14 +665,12 @@
       });
     });
 
-    // The terminal's "snake" command opens the window and starts the game
     document.addEventListener('arcade:start', () => openGame(true));
 
     resetGame();
     draw();
   }
 
-  // ---------- Typing animation ----------
   const typedEl = $('#typed');
   const phrases = [
     'Open Source Enthusiast',
@@ -740,7 +722,6 @@
     }
   }
 
-  // ---------- Scroll progress & timelines ----------
   const progressBar = $('#scrollProgress');
   const timelineList = $('#timelineList');
   const timelineFill = $('#timelineFill');
@@ -752,7 +733,7 @@
       const fill = $('.htimeline-fill', timeline);
       if (!fill) return;
       const top = timeline.getBoundingClientRect().top;
-      const progress = (vh * 0.9 - top) / (vh * 0.6);
+      const progress = (vh * 0.9 - top) / (vh * 0.6); // stupid bug
       fill.style.width = (Math.min(Math.max(progress, 0), 1) * 100) + '%';
     });
   }
@@ -787,7 +768,6 @@
   window.addEventListener('resize', updateOnScroll);
   updateOnScroll();
 
-  // ---------- Marquees ----------
   const marquees = $$('.marquee');
 
   function buildMarquee(marquee) {
@@ -835,7 +815,6 @@
     resizeTimer = setTimeout(buildAllMarquees, 200);
   });
 
-  // ---------- Image fallbacks ----------
   $$('.media-slot').forEach((slot) => {
     const img = $('img', slot);
     if (!img) return;
@@ -845,7 +824,6 @@
     if (img.complete && img.naturalWidth === 0) showFallback();
   });
 
-  // ---------- Reveal & skill progress ----------
   const revealTargets = $$('.reveal');
   const progressFills = $$('.progress-fill');
 
@@ -883,7 +861,6 @@
     progressFills.forEach((el) => progressObserver.observe(el));
   }
 
-  // ---------- Custom cursor ----------
   if (finePointer && !reduceMotion) {
     const dot = $('#cursorDot');
     const ring = $('#cursorRing');
@@ -921,7 +898,6 @@
     }
   }
 
-  // ---------- Contact form ----------
   const form = $('#contactForm');
 
   if (form) {
