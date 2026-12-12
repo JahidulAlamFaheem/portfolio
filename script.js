@@ -316,6 +316,43 @@
 
     titleEls.forEach((el) => scrambleObserver.observe(el));
   }
+
+    // ---------- Konami code easter egg ----------
+  const KONAMI = [
+    'arrowup', 'arrowup', 'arrowdown', 'arrowdown',
+    'arrowleft', 'arrowright', 'arrowleft', 'arrowright',
+    'b', 'a'
+  ];
+  const gameToast = $('#gameToast');
+  let recentKeys = [];
+  let toastTimer = null;
+
+  function showGameToast(text) {
+    if (!gameToast) return;
+    gameToast.textContent = text;
+    gameToast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => gameToast.classList.remove('is-visible'), 3000);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    // Ignore key presses while typing in the terminal or the contact form
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    recentKeys.push(e.key.toLowerCase());
+    recentKeys = recentKeys.slice(-KONAMI.length);
+
+    if (recentKeys.join(',') !== KONAMI.join(',')) return;
+
+    recentKeys = [];
+    const isOn = document.body.classList.toggle('game-mode');
+    showGameToast(isOn ? 'GAME MODE ON: +30 lives' : 'GAME MODE OFF');
+
+    if (isOn && !reduceMotion) {
+      document.body.classList.add('game-flash');
+      setTimeout(() => document.body.classList.remove('game-flash'), 1200);
+    }
+  });
   
   // ---------- Typing animation ----------
   const typedEl = $('#typed');

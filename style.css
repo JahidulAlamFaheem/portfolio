@@ -1862,3 +1862,57 @@ body.custom-cursor textarea {
 .term-form input:focus {
   outline: none;
 }
+
+/* ---------- Konami code: game mode ---------- */
+.game-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--warning);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.3s, transform 0.3s var(--ease);
+}
+
+.game-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Subtle scanline overlay while game mode is on */
+body.game-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+}
+
+body.game-mode .section-title span {
+  color: var(--warning);
+}
+
+body.game-flash {
+  animation: gameFlash 1.2s ease;
+}
+
+@keyframes gameFlash {
+  0%, 100% { filter: none; }
+  30% { filter: hue-rotate(60deg) saturate(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.game-flash {
+    animation: none;
+  }
+}
